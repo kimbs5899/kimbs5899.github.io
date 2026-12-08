@@ -8,55 +8,54 @@
 </head>
 <body>
 <main>
-<h1>개인정보처리방침</h1>
-<p class="muted">shorts-upload · 시행일 2026년 12월 7일 (이전 판: 2026년 11월 16일)</p>
+<h1>shorts-upload 개인정보처리방침</h1>
+<p class="muted">시행일: 2026년 12월 8일 (개정)</p>
 
-<p>이 페이지는 운영자 본인의 유튜브 채널을 위한 개인용 숏츠 제작 도구(shorts-upload)가 Google 계정과 YouTube 데이터를 어떻게 다루는지 설명합니다.
-이 도구는 운영자 2명만 쓰며, 다른 사용자에게 서비스로 제공하지 않습니다.</p>
+<p>shorts-upload(이하 "이 앱")는 운영자 두 명이 자기 유튜브 채널에 숏츠를 만들어 올리기 위해 쓰는 내부 도구입니다. 일반 사용자에게 제공하지 않으며, 로그인하는 사람은 채널 주인 한 명뿐입니다.</p>
 
-<p>이 도구는 YouTube API 서비스를 사용합니다. 이 도구를 쓰는 사람은 <a href="https://www.youtube.com/t/terms">YouTube 서비스 약관</a>에 동의한 것으로 봅니다.
-Google이 데이터를 다루는 방식은 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>을 따릅니다.</p>
+<h2>1. 이 앱이 쓰는 Google 권한과 다루는 정보</h2>
+<table>
+  <thead>
+    <tr><th>권한</th><th>하는 일</th><th>다루는 정보</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>YouTube 동영상 관리(<code>youtube.upload</code>)</td><td>우리가 만든 영상을 우리 채널에 올리고 썸네일을 붙입니다</td><td>올린 영상의 ID, 채널 ID</td></tr>
+    <tr><td>YouTube 분석 보고서 보기(<code>yt-analytics.readonly</code>, 읽기 전용)</td><td>우리 채널에 올린 영상의 성적을 읽습니다</td><td>영상별 조회수, 참여 조회수, 평균 시청 시간·비율, 좋아요·댓글·공유 수, 구독자 증가 수</td></tr>
+    <tr><td>YouTube 계정 보기(<code>youtube.readonly</code>, 읽기 전용)</td><td>우리 영상의 공개 상태와 삭제 여부, 연결한 채널 이름을 확인합니다</td><td>영상 공개 상태, 채널 ID·이름</td></tr>
+  </tbody>
+</table>
 
-<h2>1. 쓰는 기능과 권한</h2>
+<p>이 앱은 영상을 지우거나 채널 설정을 바꾸지 않습니다. 시청자 개인을 알아볼 수 있는 정보(이름, 이메일, 시청 기록 등)는 받지 않습니다. 성적은 유튜브가 영상 단위로 집계한 숫자만 받습니다.</p>
+
+<p>또 이 앱은 API 키로 YouTube Data API 검색을 불러 <strong>공개된 인기 숏츠의 제목</strong>을 읽습니다(로그인 없음). 이 제목은 새 영상의 소재 키워드를 뽑는 데만 쓰고, 조회수·좋아요 같은 숫자는 쓰지 않습니다.</p>
+
+<h2>2. 쓰임</h2>
 <ul>
-  <li><strong>영상 올리기:</strong> 운영자가 승인한 영상을 운영자 본인 채널에 올립니다. Google OAuth <code>youtube.upload</code> 권한 하나만 씁니다.</li>
-  <li><strong>소재 찾기:</strong> 공개된 YouTube 쇼츠를 장르 검색어(예: "시댁 썰")로 검색해 제목에서 이야기 소재 키워드 2~3개를 뽑습니다. YouTube Data API 검색(API 키)을 쓰며, 로그인이나 사용자 권한을 요청하지 않습니다.</li>
-  <li>기존 영상, 댓글, 구독, 채널 설정을 읽거나 바꾸지 않습니다.</li>
+  <li>채널 성적: 다음에 만들 영상의 소재를 고를 때 참고합니다. 유튜브가 준 숫자를 그대로 보거나 단순 평균만 내며, 이 숫자로 새 점수나 지표를 만들지 않습니다.</li>
+  <li>공개 숏츠 제목: 소재 키워드 뽑기에만 씁니다.</li>
+  <li>위 정보는 운영자 두 명만 보는 비공개 공간과 이 앱 안에서만 씁니다. 광고, 판매, 다른 서비스 제공에 쓰지 않습니다.</li>
 </ul>
 
-<h2>2. 다루는 정보</h2>
+<h2>3. 보관과 삭제</h2>
 <ul>
-  <li><strong>OAuth 토큰:</strong> 운영자가 관리하는 서버에만 저장합니다.</li>
-  <li><strong>업로드 기록:</strong> 올린 영상의 ID와 링크를 기록해 중복 업로드를 막습니다.</li>
-  <li><strong>검색 결과:</strong> 공개 영상의 제목과 영상 ID만 받습니다. 제목은 소재 키워드를 뽑는 데에만 쓰고, 영상 ID는 같은 영상을 다시 쓰지 않도록 기록합니다. 채널 이름, 댓글, 조회수 같은 통계, 시청자 정보는 저장하지 않습니다.</li>
-  <li>이름, 이메일, 연락처, 시청 기록 등 그 밖의 개인정보는 수집하지 않습니다.</li>
+  <li>채널 성적 숫자: 받은 날로부터 <strong>30일 안에 지웁니다.</strong> 영상이 지워진 것을 확인하면 그 영상의 숫자를 바로 지웁니다.</li>
+  <li>공개 숏츠 제목 등 검색으로 받은 정보: <strong>30일 안에 지웁니다.</strong></li>
+  <li>권한을 끊으면(아래 4번) 이 앱은 갱신이 실패한 날 채널 성적을 모두 지웁니다. 다른 채널로 다시 연결하면 이전 채널의 성적을 지웁니다.</li>
+  <li>올린 영상의 ID는 같은 영상을 두 번 올리지 않기 위한 업로드 기록으로 남깁니다.</li>
+  <li>로그인 토큰은 서버의 접근 제한된 파일에만 두고, 로그·메시지에 남기지 않습니다.</li>
 </ul>
 
-<h2>3. 이용 목적</h2>
+<h2>4. 제3자 제공과 권한 끊기</h2>
 <ul>
-  <li>운영자가 승인한 영상을 운영자 채널에 올리는 데 씁니다.</li>
-  <li>검색 결과는 새 이야기를 쓰기 위한 소재 키워드를 얻는 데에만 씁니다. 원래 영상의 내용, 제목, 화면, 소리를 복제하지 않습니다.</li>
-  <li>광고, 분석, 순위 매기기, 판매, 제3자 제공에는 쓰지 않습니다.</li>
+  <li>위 정보를 누구에게도 팔거나 나누지 않습니다.</li>
+  <li>이 앱에 준 권한은 언제든 Google 계정의 보안 설정에서 끊을 수 있습니다: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a></li>
 </ul>
 
-<h2>4. 제3자 제공</h2>
-<p>Google 사용자 데이터와 YouTube API 데이터를 제3자에게 제공하거나 판매하지 않습니다.
-<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>(제한적 사용 요건 포함)을 따릅니다.
-올린 영상에는 <a href="https://www.youtube.com/t/terms">YouTube 서비스 약관</a>과 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>이 적용됩니다.</p>
-
-<h2>5. 보관과 삭제</h2>
-<ul>
-  <li><strong>OAuth 토큰:</strong> 권한이 취소되거나 운영자가 지울 때까지 보관합니다.</li>
-  <li><strong>업로드 기록:</strong> 중복 업로드를 막는 데 필요한 기간 동안 보관합니다.</li>
-  <li><strong>검색 결과(제목, 영상 ID):</strong> 받은 날부터 30일 안에 자동으로 지웁니다.</li>
-  <li>권한은 Google 계정의 <a href="https://myaccount.google.com/connections">서드파티 액세스 페이지</a>에서 언제든 취소할 수 있습니다.</li>
-</ul>
+<h2>5. 함께 따르는 약관</h2>
+<p>이 앱은 YouTube API 서비스를 씁니다. 사용자는 YouTube 서비스 약관(<a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a>)을 따르며, Google의 개인정보 처리는 Google 개인정보처리방침(<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>)을 따릅니다.</p>
 
 <h2>6. 문의</h2>
 <p><a href="https://github.com/kimbs5899/kimbs5899.github.io/issues">GitHub Issues</a>로 문의해 주세요.</p>
-
-<h2>7. 변경</h2>
-<p>방침이 바뀌면 시행일과 함께 이 페이지에 게시합니다.</p>
 
 <footer>
   <p><a href="index.html">홈</a></p>
